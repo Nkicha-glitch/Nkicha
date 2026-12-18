@@ -1,0 +1,99 @@
+:root {
+  --paper: #eef2ec;
+  --ink: #1b2a41;
+  --rule: #b9cfc0;
+  --green: #2f6b4f;
+  --amber: #b7791f;
+  --white: #fbfdfa;
+  --text: 1.0625rem;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: var(--text);
+  line-height: 1.65;
+  color: var(--ink);
+  background-color: var(--paper);
+  /* линии бухгалтерской тетради */
+  background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 1.7rem, var(--rule) 1.7rem, var(--rule) calc(1.7rem + 1px));
+}
+
+.site-header, main, footer {
+  width: min(100% - 2rem, 46rem);
+  margin-inline: auto;
+}
+
+.site-header { padding: 2.5rem 0 1rem; }
+
+h1, h2, h3, h4 { font-family: Georgia, "Times New Roman", serif; line-height: 1.2; }
+
+h1 {
+  font-size: clamp(1.9rem, 6vw, 3rem);
+  margin: 0 0 .5rem;
+  padding-bottom: .5rem;
+  border-bottom: 6px double var(--ink); /* двойная черта — «подведён итог» */
+}
+
+h2 { font-size: clamp(1.5rem, 4vw, 2rem); margin: 0 0 1rem; color: var(--green); }
+h3 { font-size: 1.3rem; margin: 0 0 .75rem; }
+h4 { font-size: 1.1rem; margin: 1.25rem 0 .5rem; }
+
+.lead { font-size: 1.15rem; margin: 0 0 1rem; }
+
+nav ul { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; list-style: none; padding: 0; margin: 0; }
+a { color: var(--green); text-underline-offset: .2em; }
+a:hover { color: var(--amber); }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
+
+main > section, aside {
+  background: var(--white);
+  border: 1px solid var(--rule);
+  border-left: 6px solid var(--green);
+  padding: 1.25rem;
+  margin: 1.5rem 0;
+}
+
+article + article { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px dashed var(--rule); }
+
+img { max-width: 100%; height: auto; display: block; }
+figure { margin: 1.5rem 0 0; }
+figcaption { font-size: .9rem; margin-top: .5rem; }
+
+dl { display: grid; grid-template-columns: 1fr; gap: .25rem 1rem; }
+dt { font-weight: 700; }
+dd { margin: 0 0 .5rem; }
+@media (min-width: 600px) {
+  dl { grid-template-columns: 8rem 1fr; }
+  dd { margin: 0; }
+}
+
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; min-width: 18rem; }
+caption { text-align: left; font-weight: 700; padding-bottom: .5rem; }
+th, td { padding: .5rem .75rem; border: 1px solid var(--rule); text-align: left; }
+thead th { background: var(--ink); color: var(--white); }
+td { text-align: left; font-variant-numeric: tabular-nums; }
+
+mark { background: #f6e3b4; padding: 0 .2em; }
+details { margin-top: 1rem; border: 1px solid var(--rule); padding: .5rem .75rem; }
+summary { cursor: pointer; font-weight: 700; }
+
+blockquote { margin: 0; padding-left: 1rem; border-left: 4px solid var(--amber); font-family: Georgia, serif; }
+
+address { font-style: normal; }
+
+footer { padding: 1rem 0 2rem; font-size: .9rem; }
+
+@media (max-width: 600px) {
+  :root { --text: 1rem; }
+  main > section, aside { padding: 1rem; border-left-width: 4px; }
+  nav ul { flex-direction: column; gap: .25rem; }
+}
+abbr {
+  text-decoration: none;
+}
